@@ -125,7 +125,7 @@ flume配置文件可配置多个agent, 但只通过 `-n agentName` 运行其中�
 
 `flume-ng` 实际上是个shell脚本, 会初始化并运行 `flume-env.sh` 脚本
 
-|  样式    | 颜色     |
+|  环境变量    |  说明   |
 | :----------- | :----------: |
 | `FLUME_CLASSPATH` | flume的classpath.默认会加载$FLUME_HOME/lib和$FLUME_HOME/plugins.d 中的jar包 |
 | `JAVA_OPTS` | JVM参数. 比如内存分配,debug等等 |
@@ -133,7 +133,7 @@ flume配置文件可配置多个agent, 但只通过 `-n agentName` 运行其中�
 | `HBASE_HOME` | 可选 HBase环境变量 |
 [flume-env.sh 环境变量]
 
-|  样式    | 颜色     |
+|  参数   | 说明     |
 | :----------- | :----------: |
 | `-n` | agent名称 |
 | `-f` | 配置文件. 必选项 |
