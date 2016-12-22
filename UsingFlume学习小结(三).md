@@ -106,7 +106,7 @@ Flume内部已提供接口 *org.apache.flume.serialization.EventDeserializer* �
 ###AvroDeserializer
 |  参数   |   默认值    |  说明    |
 | :---------- | :----------: | :----------: |
-| <font color="blue">schemaType</font> | flume.avro.schema.hash | 可被设置为 *flume.avro.schema.hash* 或 *flume.avro.schema.literal*.如果设置为 *flume.avro.schema.hash*, 会在Event Header中添加以此作为key的64位Rabin印记;如果设置为 *flume.avro.schema.literal* ,会在Event Header中添加以此作为key的JSON序列化窜|
+| <font color="blue">schemaType</font> | flume.avro.schema.hash | 可被设置为 *flume.avro.schema.hash* 或 *flume.avro.schema.literal*.如果设置为 *flume.avro.schema.hash*, 会在Event Header中添加以此作为key的64位Rabin印记;如果设置为 *flume.avro.schema.literal* ,会在Event Header中添加以此作为key的JSON序列化串|
 
 [AvroDeserializer配置参数]
 
@@ -173,8 +173,8 @@ Flume内部已经提供接口 *org.apache.flume.source.jms.JMSMessageConverter*,
 
 ##编写自己的Source
 Source从数据来源(producer或last sink)接收数据,转换为Event,并发送到相应的Channel.这个过程是在一个事务中完成的.event发送给chanel有两种方式:
-	- single event处理: 这是通过调用 *org.apache.flume.channel.ChannelProcessor.processEvent()* 方法实现
-	- batch events处理: 这是通过调用 *org.apache.flume.channel.ChannelProcessor.processEventBatch()* 方法实现
+- single event处理: 这是通过调用 *org.apache.flume.channel.ChannelProcessor.processEvent()* 方法实现
+- batch events处理: 这是通过调用 *org.apache.flume.channel.ChannelProcessor.processEventBatch()* 方法实现
 为了降低负载,建议使用批次处理的方式.
 
 ###轮询(*Pollable*)Source
