@@ -28,20 +28,30 @@
 ###Source,Channel(Interceptor,Processor,Selector)处理流程
 
 ![panel](attachment/img/source-channel-flow.png)
+
 1. Source接收Event
+
 2. Source将数据Event推送给Channel Processor
+
 3. Channel Processor将Event传递给Interceptor Chain进行过滤,修改等处理
+
 4. 处理完的Event被传递给Selector
+
 5. 返回Event对应的Channel集合
+
 6. 将Event写入相应的Channel集合. 注意:这是在一个事务(*Transaction*)中
+
 7. 同时将Event写入可选(*Optional*)Channel
 
 ###Sink处理流程
 
 ![panel](attachment/img/sink-flow.png)
+
 1. Sink Runner运行Sink Group,Sink Group是Sink的集合
+
 2. 每个Sink Group对应一个Sink Processor. 负责从Channel接收Event
-3. Sink和Channel可以是1:1,也可以是n:1的关系.其负责从Channel中接收Event发送到吓一跳(*next hop*)或写入目的地
+
+3. Sink和Channel可以是1:1,也可以是n:1的关系.其负责从Channel中接收Event发送到下一跳(*next hop*)或写入目的地
 
 ##Flume Agent配置
 1. Flume Agent采用properties文件形式进行配置. 其格式为:
