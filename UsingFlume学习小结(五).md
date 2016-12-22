@@ -7,7 +7,7 @@ sink与channel是1:1或n:1的关系. sink在flume中也不是必须要配置的
 
 ##Sink生命周期
 
-sink采用poll方式从channel中take数据进行处理. 也就是说当状态为 *Status.READY* 时,表明sink可以处理数据;当状态为* Status.BACKOFF *时,会等待一段时间后再处理(应该是在一个无限循环中检测状态是否为*Status.READY*)
+sink采用poll方式从channel中take数据进行处理. 也就是说当状态为 *Status.READY* 时,表明sink可以处理数据;当状态为*Status.BACKOFF*时,会等待一段时间后再处理(应该是在一个无限循环中检测状态是否为*Status.READY*)
 
 |  参数   |     说明    |
 | :---------- | :----------: | :----------: |

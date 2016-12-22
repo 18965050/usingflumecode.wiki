@@ -27,11 +27,11 @@ memory channel是一个高速(内存操作),FIFO(*First In First Out*)队列, �
 | <font color="red">type</font> | - | 可以是全限定名 *org.apache.flume.channel.file.FileChannel*或是别名 *file*. |
 | <font color="blue">capacity</font> | 1000000| 可容纳Event的最大数量(注意sink-side事务成功是会删除event的) |
 | <font color="blue">transactionCapacity</font> | 1000 | 一次事务的最大Event容量 |
-| <font color="blue">checkpointDir</font> | ~/flume/filechannel/checkpoint |checkout输出目录 |
+| <font color="blue">checkpointDir</font> | ~/flume/filechannel/checkpoint |checkpoint输出目录 |
 | <font color="blue">dataDirs</font> | ~/flume/filechannel/data| 逗号分隔的数据存储目录. 当配置为挂载(*mount*)不同磁盘的不同目录时,可通过并发操作提升性能 |
-| <font color="blue">useDualCheckpoints</font> | false| 是否备份checkout当其被写出.当设置为true时必须设置backupCheckpointDir |
-| <font color="blue">backupCheckpointDir</font> | -| checkout备份路径. 防止主checkout数据不完整或崩溃时,重放(*replay*)数据 |
-| <font color="blue">checkpointInterval</font> | 30| checkout时间间隔. 单位:*s* |
+| <font color="blue">useDualCheckpoints</font> | false| 是否备份checkpoint当其被写出.当设置为true时必须设置backupCheckpointDir |
+| <font color="blue">backupCheckpointDir</font> | -| checkpoint备份路径. 防止主checkpoint数据不完整或崩溃时,重放(*replay*)数据 |
+| <font color="blue">checkpointInterval</font> | 30| checkpoint时间间隔. 单位:*s* |
 | <font color="blue">maxFileSize</font> | 1623195647| 最大文件长度. 当大于设置值时, 会在同一目录生成新的文件 |
 | <font color="blue">minimumRequiredSpace</font> | 524288000| 最小挂载磁盘保留空间大小.防止数据不完整或崩溃. 这个值的最小值一般不能小于 1048576(1 MB). 单位: *byte*|
 | <font color="blue">keep-alive</font> | 3| 等待souce put 或 sink take 完成的最长时间.单位: *s* |
