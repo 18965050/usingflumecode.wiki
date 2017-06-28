@@ -20,7 +20,7 @@
 	
 - Flume中每个Event都是独立的. 也就是说每个数据不能作为其他数据的一部分. 因此当有这种需求时,Flume不合适
 
-- Flume特别适用于巨大,并发的产生数据传输,存储. 因此对于并发度不高, 或实时性要求不高的情况下, 适用Flume没有意义
+- Flume特别适用于巨大,并发的产生数据传输,存储. 因此对于并发度不高, 或实时性要求不高的情况下, 使用Flume没有意义
 
 ## Flume Agent
 ![panel](attachment/img/agent-flow.png)
