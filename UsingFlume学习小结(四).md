@@ -1,12 +1,12 @@
-#Channel
+# Channel
 
 channel在flume中起到数据暂存, 缓冲的作用.尤其对于存在高峰或低谷访问的情况.在高峰访问时,channel缓冲处理不过来的数据,并在非高峰时期推送给sink进行处理
 
-##Channel Transaction
+## Channel Transaction
 
 ![panel](attachment/img/channel-transaction.png)
 
-##Memory Channel
+## Memory Channel
 memory channel是一个高速(内存操作),FIFO(*First In First Out*)队列, 事务(*Transaction*)可能存在数据丢失的channel.需注意的是,当事务(Source-Side事务和Sink-Side事务)回滚时,Event会被重新放入队列头部,而不是尾部,以保证下一个获取的Event就是回滚的Event
 
 |  参数   |   默认值    |  说明    |
@@ -20,7 +20,7 @@ memory channel是一个高速(内存操作),FIFO(*First In First Out*)队列, �
 
 [memory channel配置参数]
 
-##File Channel
+## File Channel
 
 |  参数   |   默认值    |  说明    |
 | :---------- | :----------: | :----------: |

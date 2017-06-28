@@ -1,6 +1,6 @@
-#Hadoop和HBase的简单介绍
+# Hadoop和HBase的简单介绍
 
-##Hadoop
+## Hadoop
 
 
 - Hadoop的核心之一:HDFS(*Hadoop Distributed File System*),是不可变的(*immutable*),文件只能被添加(*append*)或删除(*delete*), 而不能修改(*update*)
@@ -19,5 +19,5 @@
 
 - MapReduce处理流程(略)
 
-##HBase
+## HBase
 这玩意和MongoDB, Cassandra等等类似, 是个数据存储仓储, 这里不赘述了.

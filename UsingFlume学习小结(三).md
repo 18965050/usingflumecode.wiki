@@ -1,6 +1,6 @@
-#Source
+# Source
 
-##Lifecycle of a Source
+## Lifecycle of a Source
 
 |  参数       |   说明    |
 | :---------- | :----------: |
@@ -15,7 +15,7 @@
 由于agent配置是动态更新的,因此要求agent中的source必须是无状态的,否则不能正常工作
 
 
-##Avro Source
+## Avro Source
 
 |  参数       |   默认值    |  说明    |
 | :---------- | :----------: | :----------: |
@@ -30,7 +30,7 @@
 | <font color="blue">compression-type</font> | - |压缩类型. 默认数据不压缩; 压缩目前只支持 `zlib` 格式,需设置为`deflate` |
 [avro source配置参数]
 
-##Thrift Source
+## Thrift Source
 
 |  参数       |   默认值    |  说明    |
 | :---------- | :----------: | :----------: |
@@ -41,7 +41,7 @@
 
 [thrift source配置参数]
 
-##HTTP Source[^3]
+## HTTP Source[^3]
 
 |  参数   |   默认值    |  说明    |
 | :---------- | :----------: | :----------: |
@@ -56,7 +56,7 @@
 
 [thrift source配置参数]
 
-###自定义HTTP Source Handler
+### 自定义HTTP Source Handler
 Flume已经提供了一个方便的接口 *org.apache.flume.source.http.HTTPSourceHandler*, 只要实现此接口即可.
 ```
 package org.apache.flume.source.http;
@@ -68,7 +68,7 @@ public interface HTTPSourceHandler extends Configurable {
 ```
 如果请求不正确, 请抛出`HTTPBadRequestException`,这个exception会转换为400 error code给HTTP请求.抛出其他错误, 则会返回500 error code给HTTP请求.
 
-##Spooling Directory Source
+## Spooling Directory Source
 spooling directory source使用有两个条件:
 - 文件是不可变的(*immutable*)
 - 文件名称不可被重用(*reused*)
@@ -92,10 +92,10 @@ spolling directory source处理完一个文件后, 可以删除文件,或重命�
 
 [spolling directory source配置参数]
 
-###自定义反序列化器
+### 自定义反序列化器
 Flume内部已提供接口 *org.apache.flume.serialization.EventDeserializer* 以及 *org.apache.flume.serialization.EventDeserializer$Builder*, 可方便快速实现反序列化器
 
-###LineDeserializer
+### LineDeserializer
 |  参数   |   默认值    |  说明    |
 | :---------- | :----------: | :----------: |
 | <font color="blue">outputCharset</font> | UTF-8 | 反序列化时的编码方式 |
@@ -103,14 +103,14 @@ Flume内部已提供接口 *org.apache.flume.serialization.EventDeserializer* �
 
 [LineDeserializer配置参数]
 
-###AvroDeserializer
+### AvroDeserializer
 |  参数   |   默认值    |  说明    |
 | :---------- | :----------: | :----------: |
 | <font color="blue">schemaType</font> | flume.avro.schema.hash | 可被设置为 *flume.avro.schema.hash* 或 *flume.avro.schema.literal*.如果设置为 *flume.avro.schema.hash*, 会在Event Header中添加以此作为key的64位Rabin印记;如果设置为 *flume.avro.schema.literal* ,会在Event Header中添加以此作为key的JSON序列化串|
 
 [AvroDeserializer配置参数]
 
-##Syslog Source
+## Syslog Source
 |  参数   |   默认值    |  说明    |
 | :---------- | :----------: | :----------: |
 | <font color="red">type</font> | - | *syslogudp(org.apache.flume.source.SyslogUDPSource)* 或 *multiport_syslogtcp(org.apache.flume.source.MultiportSyslogTCPSource)* |
@@ -129,7 +129,7 @@ Flume内部已提供接口 *org.apache.flume.serialization.EventDeserializer* �
 
 由于syslog使用UDP协议, 是一种 *Fire & Forget* 的协议,因此可能会存在数据丢失的情况 
 
-##Exec Source
+## Exec Source
 
 |  参数   |   默认值    |  说明    |
 | :---------- | :----------: | :----------: |
@@ -147,7 +147,7 @@ Flume内部已提供接口 *org.apache.flume.serialization.EventDeserializer* �
 exec source是一种异步(*asynchronous*)source.当失败情况下并不能通知数据源,因此会产生数据丢失情况. 
 exec source的一种典型应用场景为*tail -f*命令
 
-##JMS Source
+## JMS Source
 
 |  参数   |   默认值    |  说明    |
 | :---------- | :----------: | :----------: |
@@ -168,19 +168,19 @@ exec source的一种典型应用场景为*tail -f*命令
 
 由于JMS规范有不同的厂商实现, 因此厂商依赖包必须加载进来
 
-###自定义JMS消息转换器
+### 自定义JMS消息转换器
 Flume内部已经提供接口 *org.apache.flume.source.jms.JMSMessageConverter*, 可非常方便自定义的JMS消息转换为Event实现
 
-##编写自己的Source
+## 编写自己的Source
 Source从数据来源(producer或last sink)接收数据,转换为Event,并发送到相应的Channel.这个过程是在一个事务中完成的.event发送给chanel有两种方式:
 - single event处理: 这是通过调用 *org.apache.flume.channel.ChannelProcessor.processEvent()* 方法实现
 - batch events处理: 这是通过调用 *org.apache.flume.channel.ChannelProcessor.processEventBatch()* 方法实现
 为了降低负载,建议使用批次处理的方式.
 
-###轮询(*Pollable*)Source
+### 轮询(*Pollable*)Source
 Pollable Source并不在自身的线程中运行, 而是由flume框架控制的.其对应的抽象类为 *org.apache.flume.source.AbstractPollableSource*. 当Event准备好时,返回 *PollableSource.Status.READY*,使得消息被处理;否则返回 *PollableSource.Status.BACKOFF*.
 
-###事件驱动(*Event-Driven*)Source 
+### 事件驱动(*Event-Driven*)Source 
 Event-Driven Source完全由在自身线程中运行. 对应的抽象类为*org.apache.flume.source.AbstractEventDrivenSource*.需自己完全处理事件接收回调触发到推送到channel的完整流程.
 
 

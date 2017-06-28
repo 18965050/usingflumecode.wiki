@@ -1,11 +1,11 @@
-#Sink
+# Sink
 sink是用来不停轮询(*poll*)channel中的数据并处理的.sink必须和source结对使用. 比如*org.apache.flume.source.AvroSource*对应*org.apache.flume.sink.AvroSink*
 
 sink可以归属于某个sinkgroup. 如果没有指定, 这每个sink对应一个自己的sinkgroup
 
 sink与channel是1:1或n:1的关系. sink在flume中也不是必须要配置的
 
-##Sink生命周期
+## Sink生命周期
 
 sink采用poll方式从channel中take数据进行处理. 也就是说当状态为 *Status.READY* 时,表明sink可以处理数据;当状态为*Status.BACKOFF*时,会等待一段时间后再处理(应该是在一个无限循环中检测状态是否为*Status.READY*)
 
@@ -16,11 +16,11 @@ sink采用poll方式从channel中take数据进行处理. 也就是说当状态�
 
 [sink必配参数]
 
-##Sink性能优化
+## Sink性能优化
 - 每个sink都是由对应的SinkRunner在自身的线程中运行的.由于I/O阻塞(*Blocking*)的影响,因此建议多启动几个sink,指向同一目的地.
 - 批次(*Batching*), 压缩(*Compress*), 序列化方式(*Serializer*)等其他形式的优化
 
-##HDFS Sink
+## HDFS Sink
 HDFS Sink是一个配置比较复杂的Sink,其用于将channel event存储到Hadoop HDFS中. 其配置项中有很多转义(用%表示)字符,对日期时间格式也有套自己的规范.
 
 |  参数   |   默认值    |  说明    |
@@ -54,10 +54,10 @@ HDFS Sink是一个配置比较复杂的Sink,其用于将channel event存储到Ha
 
 [HDFS sink配置参数]
 
-##Kerberos, HDFS, and HBase Sinks
+## Kerberos, HDFS, and HBase Sinks
 此部分内容略
 
-##编写自己的序列化器
+## 编写自己的序列化器
 Flume中提供了 *org.apache.flume.serialization.EventSerializer* 接口, 可非常方便的编写自己的序列化器.
 ```
 package org.apache.flume.serialization;
@@ -86,7 +86,7 @@ public interface EventSerializer {
 }
 ```
 
-##HBase Sink
+## HBase Sink
 
 
 |  参数   |   默认值    |  说明    |
@@ -102,9 +102,9 @@ public interface EventSerializer {
 
 [HBase sink配置参数]
 
-##RPC Sink
+## RPC Sink
 
-###Avro Sink
+### Avro Sink
 
 |  参数   |   默认值    |  说明    |
 | :---------- | :----------: | :----------: |
@@ -126,7 +126,7 @@ public interface EventSerializer {
 [avro sink配置参数]
 
 
-###Thrift Sink
+### Thrift Sink
 
 |  参数   |   默认值    |  说明    |
 | :---------- | :----------: | :----------: |
@@ -146,7 +146,7 @@ public interface EventSerializer {
 ### Elastic Search Sink
 略
 
-##Other Sinks
+## Other Sinks
 
 ### Null Sink
 null sink从channel中接收Event并直接丢弃掉(*discard*)
@@ -172,10 +172,10 @@ null sink从channel中接收Event并直接丢弃掉(*discard*)
 
 [rolling file sink配置参数]
 
-###Logger Sink
+### Logger Sink
 Logger Sink使用log4j配置文件来进行日志记录
 
-##自定义Sink
+## 自定义Sink
 Sink和Polling Source的流程类似, 由SinkRunner来运行.通过判断状态(*Status.READY, Status.BACKOFF*)
 Flume中已经有 *org.apache.flume.Sink* 和 *org.apache.flume.sink.AbstractSink*, 可方便自定义Sink实现
 

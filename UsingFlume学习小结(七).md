@@ -1,4 +1,4 @@
-##Event
+## Event
 Event是flume中传递的数据.其对应的源码如下:
 ```
 package org.apache.flume;
@@ -35,7 +35,7 @@ public class EventBuilder {
 }
 ```
 
-##Client SDK
+## Client SDK
 client sdk 用于构造event数据传递给source.通过 *RpcClientFactory* 来构造 *RpcClient* 实例
 ```
 package org.apache.flume.api;
@@ -66,7 +66,7 @@ public interface RpcClient {
 
 [rpc client配置参数]
 
-###Default RPC Client(*NettyAvroRpcClient*)
+### Default RPC Client(*NettyAvroRpcClient*)
 
 |  参数   |   默认值    |  说明    |
 | :---------- | :----------: | :----------: |
@@ -83,7 +83,7 @@ public interface RpcClient {
 
 [default rpc client配置参数]
 
-###Load-Balancing RPC Client
+### Load-Balancing RPC Client
 load-balancing rpc client和load-balancing sink processor类似, 有*random*和*round-robin*两种方式来挑选agent
 
 |  参数   |   默认值    |  说明    |
@@ -104,10 +104,10 @@ failover rpc client和failover sink processor类似,先选择优先级最高的c
 
 [failover rpc client配置参数]
 
-###Thrift RPC Client
+### Thrift RPC Client
 thrift rpc client用于不同语言之间的连接
 
-##Embedded Agent
+## Embedded Agent
 嵌入式agent可嵌入第三方框架中.相比于rpc client,其优点在于嵌入式agent含有一个channel,能在应用内缓存数据.
 ```
 public class EmbeddedAgent {
@@ -144,5 +144,5 @@ public class EmbeddedAgent {
 
 [embed agent配置参数]
 
-##log4j Appenders
+## log4j Appenders
 略

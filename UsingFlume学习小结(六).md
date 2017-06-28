@@ -1,4 +1,4 @@
-##Interceptors
+## Interceptors
 - 拦截器位于Source和Channel之间, 起到Event过滤(*Filter*),变形(*Transform*)等作用
 - 多个拦截器组成拦截器链(*Inteceptor Chain*)
 - 拦截器中做得事情应该是轻量级的, 否则对整体的性能有极大的影响
@@ -48,7 +48,7 @@ host interceptor会在Event Header中插入固定的key-value条目
 
 [regex filter inteceptor配置参数]
 
-###Morphline Interceptor
+### Morphline Interceptor
 略
 
 ### UUID Interceptor
@@ -62,19 +62,19 @@ host interceptor会在Event Header中插入固定的key-value条目
 
 [uuid inteceptor配置参数]
 
-###自定义Inteceptor
+### 自定义Inteceptor
 flume中提供有 *org.apache.flume.interceptor.Interceptor* 接口, 非常方便自定义Inteceptor的实现
 
-##Selectors
+## Selectors
 Channel Selector用来决定从Source接收过来的Event发送给哪个Channel
 由于一个Source可能对应多个Channel, 因此当一个Event发往Channel时,如果其中某个Channel没有收到,触发事务回滚而导致重发,可能存在Channel数据重复接收的情况
 
 Flume Channel 选择器目前有两种: 复制选择器(*replicating*)和多路复用选择器(*multiplexing*)
 
-###Replicating Channel Selector
+### Replicating Channel Selector
 复制选择器会将从Source接收的Event发往所有配置的Channel中. 复制选择器有一个参数: *optional*. 标明为*optional*的channel当发送不成功时,只会忽略(ignore),不会引起事务回滚.而不是*optional*的channel发送失败时会抛出*ChannelException*,引起事务回滚,从而Source会重发Event
 
-###Multiplexing Channel Selector
+### Multiplexing Channel Selector
 多路复用选择器会根据Event Header中内容的不同而发往不同的channel. 如果Event Header中没有对应指定的条目, 则Event会被发往默认(*defalut*)的channel
 
 |  参数   |   默认值    |  说明    |
@@ -87,9 +87,9 @@ Flume Channel 选择器目前有两种: 复制选择器(*replicating*)和多路�
 
 [multiplexing selector配置参数]
 
-###自定义Channel Selector
+### 自定义Channel Selector
 
-##Sink Groups and Sink Processors
+## Sink Groups and Sink Processors
 - sink可被放在sink group中. sink group只能确保其中的某个sink被激活处理channel接收的Event.至于是哪个sink会被激活,则由sink processor来决定
 - flume中提供了两种sinkprocessor来处理多sink选择的情况:
 	1. load-balancing sink processor: *org.apache.flume.sink.LoadBalancingSinkProcessor*
@@ -97,7 +97,7 @@ Flume Channel 选择器目前有两种: 复制选择器(*replicating*)和多路�
 
   (实际上还有个sinkprocessor: org.apache.flume.sink.DefaultSinkProcessor),用于处理单个sink的情况
 
-###Load-Balancing Sink Processor
+### Load-Balancing Sink Processor
 Load-Balancing Sink Processor有两种形式: 随机(*random*)和轮询(*round-robin*)	
 
 

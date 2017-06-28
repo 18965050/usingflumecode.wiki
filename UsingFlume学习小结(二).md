@@ -1,6 +1,6 @@
-#使用Flume进行数据流处理
+# 使用Flume进行数据流处理
 
-##Why Need Flume
+## Why Need Flume
 - Hadoop需要一个消息系统将数据分发到不同存储介质(HDFS, HBase等)
 
 - Hadoop需要一个消息系统做数据缓冲(*Cache*),暂存(*Storage*)和集中(*Aggregate*),否则应对不了巨量数据产生时的压力
@@ -13,7 +13,7 @@
    	三者关系如下图所示:
 	![panel](attachment/img/flume-arch.png)
 
-##Flume适用的地方
+## Flume适用的地方
 - Flume中的数据用Event来进行表示. Event由两部分组成:
 	1. Header: String类型的KV格式. 用于数据筛选,分支,优先级等
 	2. Body: 实际需要传输的数据
@@ -22,10 +22,10 @@
 
 - Flume特别适用于巨大,并发的产生数据传输,存储. 因此对于并发度不高, 或实时性要求不高的情况下, 适用Flume没有意义
 
-##Flume Agent
+## Flume Agent
 ![panel](attachment/img/agent-flow.png)
 
-###Source,Channel(Interceptor,Processor,Selector)处理流程
+### Source,Channel(Interceptor,Processor,Selector)处理流程
 
 ![panel](attachment/img/source-channel-flow.png)
 
@@ -43,7 +43,7 @@
 
 7. 同时将Event写入可选(*Optional*)Channel
 
-###Sink处理流程
+### Sink处理流程
 
 ![panel](attachment/img/sink-flow.png)
 
@@ -53,7 +53,7 @@
 
 3. Sink和Channel可以是1:1,也可以是n:1的关系.其负责从Channel中接收Event发送到下一跳(*next hop*)或写入目的地
 
-##Flume Agent配置
+## Flume Agent配置
 1. Flume Agent采用properties文件形式进行配置. 其格式为:
 	`<agent-name>.<component-type>.<component-name>.<configuration-parameter> = <value>`
 
@@ -107,13 +107,13 @@ agent.sinks.hbaseSink.serializer = usingflume.ch05.AsyncHBaseDirectSerializer
 agent.sinks.hbaseSink.table = usingFlumeTable
 ```
 
-##Complex Flow
+## Complex Flow
 利用Flume的agent chain以及channel的缓冲功能,可非常方便的实现输入数据的过滤,集中,分支等功能.极大的缓解存储server数据容纳的压力
 
-##Dynamic Route
+## Dynamic Route
 这实际上是通过 `MultiplexingChannelSelector` 来实现的,`MultiplexingChannelSelector`会依据Event Header值的不同从而导向不同的Channel
 
-##Transactions in Flume Channels
+## Transactions in Flume Channels
 Flume事务指的是:
 - Source接收Event并被成功写入到Channel中, 或
 - Event从Chanel中删除并被成功Sink转发或存储
@@ -126,10 +126,10 @@ Flume事务指的是:
 
 当agent failed会存储介质不可用时,sink会回滚. 这样数据在channel中就会不停的增长,直到超出内存(MemoryChannel)或磁盘(FileChannel)限制.这时source就会收到ChannelException并触发数据回滚给上一个agent sink或来源.
 
-##Batching
+## Batching
 数据在FileChannel中存储时, 存在系统调用`fsync`(将数据从缓存实际刷入到磁盘中);数据在网络传输过程中(source接收或sink发送),存在额外的数据(比如metadata协议数据)等等数据发送. 因此单条数据发送,积少成多,会对性能有较大影响, 这时候应该考虑数据的批量(*Batch*)发送
 
-##Flume 运行
+## Flume 运行
 Flume通过 `flume-ng`命令启动, 启动后将一直运行,直到收到 `SIGTERM` 信号
 flume配置文件可配置多个agent, 但只通过 `-n agentName` 运行其中的某一个agent. 这非常方便我们将所有agent配置在同一个文件中, 在不同的环境中运行不同的agent
 
